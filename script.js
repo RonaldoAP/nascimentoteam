@@ -90,14 +90,15 @@ function textoEscassez(date = new Date()) {
       const nome = (plan.querySelector('.plan__name')?.textContent || '').trim();
       const grupo = plan.closest('[data-plan-group]')?.dataset.planGroup;
       const tipo = grupo === 'completo' ? 'Dieta + Treino (completo)' : 'Dieta ou Treino';
-      const { planCash, planInstallment, planDuration } = plan.dataset;
+      const { planCash, planMonth, planInstallment, planDuration } = plan.dataset;
 
       let detalhe = '';
       if (planInstallment || planCash) {
         const partes = [];
         if (planDuration) partes.push(planDuration);
-        if (planInstallment) partes.push(planInstallment);
+        if (planMonth) partes.push(`${planMonth}/mês`);
         if (planCash) partes.push(`${planCash} à vista`);
+        if (planInstallment) partes.push(`${planInstallment} no cartão`);
         detalhe = `, ${partes.join(', ')}`;
       }
 
